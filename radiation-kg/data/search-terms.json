@@ -31,7 +31,7 @@
     "note": "⭐ 客户给的**中文 9 类 + 英文 3 类**，与论文的检索词范式一致（领域词 + 文献类型词）。⛔ **英文侧只有 3 类**（缺 consensus / standard / recommendation / specification / statement）—— 按客户全表来，不自行补；⛔ 英文类型词经 enToZh 归一到中文类型。⚠️ 中文侧 9 类是客户本图的口径，与论文（书籍 / 最佳证据 / 推荐实践）不完全一致 —— 那是**检索策略**的差别，不是数据边界的差别"
   },
   "matching": {
-    "nodeText": "trim + 大小写不敏感 + 子串双向匹配（节点名 / aliases / tags / summary）",
+    "nodeText": "trim + 大小写不敏感 + 子串双向匹配（节点名 / aliases / tags / summary / 要点 cat·k·v）",
     "evidenceType": "走 evidence.type 过滤，不走节点名匹配；英文类型词经 enToZh 归一到中文类型",
     "domainWords": "领域词走 name / alias / tag / summary 通道 —— 部位词（头颈/胸部/腹部/四肢关节/肺部）与部位类节点名必须能对上"
   },

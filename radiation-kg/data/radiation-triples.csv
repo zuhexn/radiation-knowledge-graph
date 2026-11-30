@@ -31,9 +31,14 @@ ShieldingMeasure,个人防护用品（铅衣、铅围脖、铅帽）,依据,Prot
 ShieldingMeasure,CT 受检者的包裹式屏蔽,依据,ProtectionPrinciple,尽可能低的剂量原则（ALARA）
 ShieldingMeasure,机房防护设施,依据,ProtectionPrinciple,X 射线设备操作的防护安全要求
 ShieldingMeasure,屏蔽材料与铅当量,依据,ProtectionPrinciple,尽可能低的剂量原则（ALARA）
+ShieldingMeasure,外照射防护的基本方法（时间、距离、屏蔽）,依据,ProtectionPrinciple,尽可能低的剂量原则（ALARA）
 ShieldingTest,每日检查指示灯与闭门装置,依据,ProtectionPrinciple,X 射线设备操作的防护安全要求
 ShieldingTest,机房防护设施的检测周期,依据,ProtectionPrinciple,放射防护管理责任与制度
 ShieldingTest,儿童 CT 的剂量管理与机构内参考水平,依据,ProtectionPrinciple,儿童检查模式与参数优化
+ShieldingMeasure,个人防护用品（铅衣、铅围脖、铅帽）,属于,ShieldingMeasure,外照射防护的基本方法（时间、距离、屏蔽）
+ShieldingMeasure,CT 受检者的包裹式屏蔽,属于,ShieldingMeasure,外照射防护的基本方法（时间、距离、屏蔽）
+ShieldingMeasure,机房防护设施,属于,ShieldingMeasure,外照射防护的基本方法（时间、距离、屏蔽）
+ShieldingMeasure,屏蔽材料与铅当量,属于,ShieldingMeasure,外照射防护的基本方法（时间、距离、屏蔽）
 ProtectionPrinciple,孕妇与可能怀孕妇女的照射正当性,适用于,ProtectionPrinciple,胚胎与胎儿的照射防护
 ProtectionPrinciple,儿童检查的正当性判断,适用于,ProtectionPrinciple,儿童检查模式与参数优化
 ProtectionPrinciple,儿童检查模式与参数优化,适用于,ProtectionPrinciple,严格控制照射野范围
@@ -66,6 +71,8 @@ LimbExam,骶髂关节 CT 扫描,受限于,DRLLevel,腰椎 CT 的诊断参考水�
 PedsExam,儿童 CT 检查,受限于,DRLLevel,儿童 CT 各部位的诊断参考水平
 HeadExam,颅脑 CT 检查,以…衡量,DoseIndex,CTDIvol（容积 CT 剂量指数）
 HeadExam,颅脑 CT 检查,以…衡量,DoseIndex,DLP（剂量长度乘积）
+HeadExam,垂体 CT 检查,以…衡量,DoseIndex,CTDIvol（容积 CT 剂量指数）
+HeadExam,垂体 CT 检查,以…衡量,DoseIndex,DLP（剂量长度乘积）
 HeadExam,眼眶 CT 检查,以…衡量,DoseIndex,CTDIvol（容积 CT 剂量指数）
 HeadExam,眼眶 CT 检查,以…衡量,DoseIndex,DLP（剂量长度乘积）
 HeadExam,视神经管 CT 检查,以…衡量,DoseIndex,CTDIvol（容积 CT 剂量指数）
@@ -82,6 +89,10 @@ NeckExam,颈部 CT 检查,以…衡量,DoseIndex,CTDIvol（容积 CT 剂量指�
 NeckExam,颈部 CT 检查,以…衡量,DoseIndex,DLP（剂量长度乘积）
 ChestExam,肺部 CT 检查,以…衡量,DoseIndex,CTDIvol（容积 CT 剂量指数）
 ChestExam,肺部 CT 检查,以…衡量,DoseIndex,DLP（剂量长度乘积）
+ChestExam,食管 CT 检查,以…衡量,DoseIndex,CTDIvol（容积 CT 剂量指数）
+ChestExam,食管 CT 检查,以…衡量,DoseIndex,DLP（剂量长度乘积）
+ChestExam,肋骨 CT 检查,以…衡量,DoseIndex,CTDIvol（容积 CT 剂量指数）
+ChestExam,肋骨 CT 检查,以…衡量,DoseIndex,DLP（剂量长度乘积）
 ChestExam,胸部低剂量 CT 检查,以…衡量,DoseIndex,CTDIvol（容积 CT 剂量指数）
 ChestExam,胸部低剂量 CT 检查,以…衡量,DoseIndex,DLP（剂量长度乘积）
 AbdoExam,肝胆脾 CT 检查,以…衡量,DoseIndex,CTDIvol（容积 CT 剂量指数）
@@ -94,6 +105,8 @@ AbdoExam,肾上腺 CT 检查,以…衡量,DoseIndex,CTDIvol（容积 CT 剂量�
 AbdoExam,肾上腺 CT 检查,以…衡量,DoseIndex,DLP（剂量长度乘积）
 AbdoExam,肾脏 CT 检查,以…衡量,DoseIndex,CTDIvol（容积 CT 剂量指数）
 AbdoExam,肾脏 CT 检查,以…衡量,DoseIndex,DLP（剂量长度乘积）
+AbdoExam,腹膜后间隙 CT 检查,以…衡量,DoseIndex,CTDIvol（容积 CT 剂量指数）
+AbdoExam,腹膜后间隙 CT 检查,以…衡量,DoseIndex,DLP（剂量长度乘积）
 AbdoExam,盆腔 CT 检查,以…衡量,DoseIndex,CTDIvol（容积 CT 剂量指数）
 AbdoExam,盆腔 CT 检查,以…衡量,DoseIndex,DLP（剂量长度乘积）
 AbdoExam,会阴部 CT 检查,以…衡量,DoseIndex,CTDIvol（容积 CT 剂量指数）
@@ -121,6 +134,9 @@ ChestExam,低剂量 CT 肺癌筛查,以…衡量,DoseIndex,DLP（剂量长度乘
 HeadExam,颅脑 CT 检查,以…防护,ShieldingMeasure,机房防护设施
 HeadExam,颅脑 CT 检查,以…防护,ShieldingMeasure,CT 受检者的包裹式屏蔽
 HeadExam,颅脑 CT 检查,以…防护,ShieldingMeasure,个人防护用品（铅衣、铅围脖、铅帽）
+HeadExam,垂体 CT 检查,以…防护,ShieldingMeasure,机房防护设施
+HeadExam,垂体 CT 检查,以…防护,ShieldingMeasure,CT 受检者的包裹式屏蔽
+HeadExam,垂体 CT 检查,以…防护,ShieldingMeasure,个人防护用品（铅衣、铅围脖、铅帽）
 HeadExam,眼眶 CT 检查,以…防护,ShieldingMeasure,机房防护设施
 HeadExam,眼眶 CT 检查,以…防护,ShieldingMeasure,CT 受检者的包裹式屏蔽
 HeadExam,眼眶 CT 检查,以…防护,ShieldingMeasure,个人防护用品（铅衣、铅围脖、铅帽）
@@ -145,6 +161,12 @@ NeckExam,颈部 CT 检查,以…防护,ShieldingMeasure,个人防护用品（铅
 ChestExam,肺部 CT 检查,以…防护,ShieldingMeasure,机房防护设施
 ChestExam,肺部 CT 检查,以…防护,ShieldingMeasure,CT 受检者的包裹式屏蔽
 ChestExam,肺部 CT 检查,以…防护,ShieldingMeasure,个人防护用品（铅衣、铅围脖、铅帽）
+ChestExam,食管 CT 检查,以…防护,ShieldingMeasure,机房防护设施
+ChestExam,食管 CT 检查,以…防护,ShieldingMeasure,CT 受检者的包裹式屏蔽
+ChestExam,食管 CT 检查,以…防护,ShieldingMeasure,个人防护用品（铅衣、铅围脖、铅帽）
+ChestExam,肋骨 CT 检查,以…防护,ShieldingMeasure,机房防护设施
+ChestExam,肋骨 CT 检查,以…防护,ShieldingMeasure,CT 受检者的包裹式屏蔽
+ChestExam,肋骨 CT 检查,以…防护,ShieldingMeasure,个人防护用品（铅衣、铅围脖、铅帽）
 ChestExam,胸部低剂量 CT 检查,以…防护,ShieldingMeasure,机房防护设施
 ChestExam,胸部低剂量 CT 检查,以…防护,ShieldingMeasure,CT 受检者的包裹式屏蔽
 ChestExam,胸部低剂量 CT 检查,以…防护,ShieldingMeasure,个人防护用品（铅衣、铅围脖、铅帽）
@@ -163,6 +185,9 @@ AbdoExam,肾上腺 CT 检查,以…防护,ShieldingMeasure,个人防护用品（
 AbdoExam,肾脏 CT 检查,以…防护,ShieldingMeasure,机房防护设施
 AbdoExam,肾脏 CT 检查,以…防护,ShieldingMeasure,CT 受检者的包裹式屏蔽
 AbdoExam,肾脏 CT 检查,以…防护,ShieldingMeasure,个人防护用品（铅衣、铅围脖、铅帽）
+AbdoExam,腹膜后间隙 CT 检查,以…防护,ShieldingMeasure,机房防护设施
+AbdoExam,腹膜后间隙 CT 检查,以…防护,ShieldingMeasure,CT 受检者的包裹式屏蔽
+AbdoExam,腹膜后间隙 CT 检查,以…防护,ShieldingMeasure,个人防护用品（铅衣、铅围脖、铅帽）
 AbdoExam,盆腔 CT 检查,以…防护,ShieldingMeasure,机房防护设施
 AbdoExam,盆腔 CT 检查,以…防护,ShieldingMeasure,CT 受检者的包裹式屏蔽
 AbdoExam,盆腔 CT 检查,以…防护,ShieldingMeasure,个人防护用品（铅衣、铅围脖、铅帽）
@@ -280,6 +305,7 @@ DRLLevel,儿童胸部 CT 的诊断参考水平,以…衡量,DoseIndex,DLP（剂�
 DRLLevel,儿童腹部 CT 的诊断参考水平,以…衡量,DoseIndex,CTDIvol（容积 CT 剂量指数）
 DRLLevel,儿童腹部 CT 的诊断参考水平,以…衡量,DoseIndex,DLP（剂量长度乘积）
 HeadExam,颅脑 CT 检查,依据,ProtectionPrinciple,尽可能低的剂量原则（ALARA）
+HeadExam,垂体 CT 检查,依据,ProtectionPrinciple,尽可能低的剂量原则（ALARA）
 HeadExam,眼眶 CT 检查,依据,ProtectionPrinciple,尽可能低的剂量原则（ALARA）
 HeadExam,视神经管 CT 检查,依据,ProtectionPrinciple,尽可能低的剂量原则（ALARA）
 HeadExam,耳部 CT 检查,依据,ProtectionPrinciple,尽可能低的剂量原则（ALARA）
@@ -288,12 +314,15 @@ HeadExam,鼻窦、颌面及颅底 CT 检查,依据,ProtectionPrinciple,尽可能
 NeckExam,咽喉 CT 检查,依据,ProtectionPrinciple,尽可能低的剂量原则（ALARA）
 NeckExam,颈部 CT 检查,依据,ProtectionPrinciple,尽可能低的剂量原则（ALARA）
 ChestExam,肺部 CT 检查,依据,ProtectionPrinciple,尽可能低的剂量原则（ALARA）
+ChestExam,食管 CT 检查,依据,ProtectionPrinciple,尽可能低的剂量原则（ALARA）
+ChestExam,肋骨 CT 检查,依据,ProtectionPrinciple,尽可能低的剂量原则（ALARA）
 ChestExam,胸部低剂量 CT 检查,依据,ProtectionPrinciple,尽可能低的剂量原则（ALARA）
 AbdoExam,肝胆脾 CT 检查,依据,ProtectionPrinciple,尽可能低的剂量原则（ALARA）
 AbdoExam,胰腺 CT 检查,依据,ProtectionPrinciple,尽可能低的剂量原则（ALARA）
 AbdoExam,胆管 CT 检查,依据,ProtectionPrinciple,尽可能低的剂量原则（ALARA）
 AbdoExam,肾上腺 CT 检查,依据,ProtectionPrinciple,尽可能低的剂量原则（ALARA）
 AbdoExam,肾脏 CT 检查,依据,ProtectionPrinciple,尽可能低的剂量原则（ALARA）
+AbdoExam,腹膜后间隙 CT 检查,依据,ProtectionPrinciple,尽可能低的剂量原则（ALARA）
 AbdoExam,盆腔 CT 检查,依据,ProtectionPrinciple,尽可能低的剂量原则（ALARA）
 AbdoExam,会阴部 CT 检查,依据,ProtectionPrinciple,尽可能低的剂量原则（ALARA）
 AbdoExam,胃 CT 检查,依据,ProtectionPrinciple,尽可能低的剂量原则（ALARA）
@@ -379,6 +408,9 @@ DoseIndex,器官剂量与剂量估算,属于,DoseIndex,体型特异性剂量估�
 ShieldingTest,CT 设备的防护性能要求,属于,ShieldingTest,CT 装置的质量控制检测
 ShieldingTest,透视用 X 射线设备的防护性能要求,属于,ShieldingTest,介入放射学设备的防护性能要求
 HeadExam,颅脑 CT 检查,依据,ProtectionPrinciple,X 射线设备操作的防护安全要求
+HeadExam,垂体 CT 检查,采用参数,ScanParameter,管电压（kV）设定
+HeadExam,垂体 CT 检查,采用参数,ScanParameter,管电流（mAs）设定
+HeadExam,垂体 CT 检查,依据,ProtectionPrinciple,X 射线设备操作的防护安全要求
 HeadExam,眼眶 CT 检查,依据,ProtectionPrinciple,X 射线设备操作的防护安全要求
 HeadExam,视神经管 CT 检查,采用参数,ScanParameter,管电压（kV）设定
 HeadExam,视神经管 CT 检查,采用参数,ScanParameter,管电流（mAs）设定
@@ -395,6 +427,12 @@ NeckExam,颈部 CT 检查,采用参数,ScanParameter,管电压（kV）设定
 NeckExam,颈部 CT 检查,依据,ProtectionPrinciple,X 射线设备操作的防护安全要求
 ChestExam,肺部 CT 检查,采用参数,ScanParameter,管电压（kV）设定
 ChestExam,肺部 CT 检查,依据,ProtectionPrinciple,X 射线设备操作的防护安全要求
+ChestExam,食管 CT 检查,采用参数,ScanParameter,管电压（kV）设定
+ChestExam,食管 CT 检查,采用参数,ScanParameter,管电流（mAs）设定
+ChestExam,食管 CT 检查,依据,ProtectionPrinciple,X 射线设备操作的防护安全要求
+ChestExam,肋骨 CT 检查,采用参数,ScanParameter,管电压（kV）设定
+ChestExam,肋骨 CT 检查,采用参数,ScanParameter,管电流（mAs）设定
+ChestExam,肋骨 CT 检查,依据,ProtectionPrinciple,X 射线设备操作的防护安全要求
 ChestExam,胸部低剂量 CT 检查,采用参数,ScanParameter,管电压（kV）设定
 ChestExam,胸部低剂量 CT 检查,依据,ProtectionPrinciple,X 射线设备操作的防护安全要求
 AbdoExam,肝胆脾 CT 检查,采用参数,ScanParameter,管电压（kV）设定
@@ -409,6 +447,9 @@ AbdoExam,肾上腺 CT 检查,依据,ProtectionPrinciple,X 射线设备操作的�
 AbdoExam,肾脏 CT 检查,采用参数,ScanParameter,管电压（kV）设定
 AbdoExam,肾脏 CT 检查,采用参数,ScanParameter,管电流（mAs）设定
 AbdoExam,肾脏 CT 检查,依据,ProtectionPrinciple,X 射线设备操作的防护安全要求
+AbdoExam,腹膜后间隙 CT 检查,采用参数,ScanParameter,管电压（kV）设定
+AbdoExam,腹膜后间隙 CT 检查,采用参数,ScanParameter,管电流（mAs）设定
+AbdoExam,腹膜后间隙 CT 检查,依据,ProtectionPrinciple,X 射线设备操作的防护安全要求
 AbdoExam,盆腔 CT 检查,采用参数,ScanParameter,管电压（kV）设定
 AbdoExam,盆腔 CT 检查,采用参数,ScanParameter,管电流（mAs）设定
 AbdoExam,盆腔 CT 检查,依据,ProtectionPrinciple,X 射线设备操作的防护安全要求
@@ -442,6 +483,27 @@ LimbExam,四肢深静脉 CT 成像,依据,ProtectionPrinciple,X 射线设备操�
 PedsExam,儿童 CT 检查,依据,ProtectionPrinciple,X 射线设备操作的防护安全要求
 ChestExam,低剂量 CT 肺癌筛查,采用参数,ScanParameter,管电压（kV）设定
 ChestExam,低剂量 CT 肺癌筛查,依据,ProtectionPrinciple,X 射线设备操作的防护安全要求
+HeadExam,颅脑 CT 检查,出处,Reference,中华医学影像技术学·CT成像技术卷（第1版）
+HeadExam,垂体 CT 检查,出处,Reference,中华医学影像技术学·CT成像技术卷（第1版）
+HeadExam,眼眶 CT 检查,出处,Reference,中华医学影像技术学·CT成像技术卷（第1版）
+HeadExam,鼻窦、颌面及颅底 CT 检查,出处,Reference,中华医学影像技术学·CT成像技术卷（第1版）
+HeadExam,耳部 CT 检查,出处,Reference,中华医学影像技术学·CT成像技术卷（第1版）
+NeckExam,咽喉 CT 检查,出处,Reference,中华医学影像技术学·CT成像技术卷（第1版）
+NeckExam,颈部 CT 检查,出处,Reference,中华医学影像技术学·CT成像技术卷（第1版）
+ChestExam,肺部 CT 检查,出处,Reference,中华医学影像技术学·CT成像技术卷（第1版）
+ChestExam,食管 CT 检查,出处,Reference,中华医学影像技术学·CT成像技术卷（第1版）
+ChestExam,肋骨 CT 检查,出处,Reference,中华医学影像技术学·CT成像技术卷（第1版）
+AbdoExam,肝胆脾 CT 检查,出处,Reference,中华医学影像技术学·CT成像技术卷（第1版）
+AbdoExam,肾脏 CT 检查,出处,Reference,中华医学影像技术学·CT成像技术卷（第1版）
+AbdoExam,腹膜后间隙 CT 检查,出处,Reference,中华医学影像技术学·CT成像技术卷（第1版）
+AbdoExam,盆腔 CT 检查,出处,Reference,中华医学影像技术学·CT成像技术卷（第1版）
+LimbExam,脊柱 CT 检查,出处,Reference,中华医学影像技术学·CT成像技术卷（第1版）
+LimbExam,四肢骨与关节 CT 检查,出处,Reference,中华医学影像技术学·CT成像技术卷（第1版）
+LimbExam,骶髂关节 CT 扫描,出处,Reference,中华医学影像技术学·CT成像技术卷（第1版）
+ShieldingMeasure,外照射防护的基本方法（时间、距离、屏蔽）,出处,Reference,放射物理与辐射防护（第1版）
+ShieldingMeasure,屏蔽材料与铅当量,出处,Reference,放射物理与辐射防护（第1版）
+ShieldingMeasure,机房屏蔽的设计与预评估,出处,Reference,放射物理与辐射防护（第1版）
+DoseIndex,CT 剂量信息的定期核查,出处,Reference,放射物理与辐射防护（第1版）
 DRLLevel,诊断参考水平（DRL）,出处,Reference,WS/T 908—2026《放射诊断实践中放射防护与辐射剂量管理标准》
 DRLLevel,成人 CT 各部位的诊断参考水平,出处,Reference,WS/T 908—2026《放射诊断实践中放射防护与辐射剂量管理标准》
 DRLLevel,儿童 CT 各部位的诊断参考水平,出处,Reference,WS/T 908—2026《放射诊断实践中放射防护与辐射剂量管理标准》
@@ -1025,6 +1087,7 @@ ScanParameter,成像参数的定期回顾与个性化设置,属于,ScanParameter
 ScanParameter,设备与检查项目的适配,属于,ScanParameter,扫描参数
 ScanParameter,成像方案与扫描参数的选择,属于,ScanParameter,扫描参数
 ScanParameter,图像重建与后处理参数,属于,ScanParameter,扫描参数
+ShieldingMeasure,外照射防护的基本方法（时间、距离、屏蔽）,属于,ShieldingMeasure,辐射防护措施
 ShieldingMeasure,个人防护用品（铅衣、铅围脖、铅帽）,属于,ShieldingMeasure,辐射防护措施
 ShieldingMeasure,CT 受检者的包裹式屏蔽,属于,ShieldingMeasure,辐射防护措施
 ShieldingMeasure,机房防护设施,属于,ShieldingMeasure,辐射防护措施
@@ -1118,6 +1181,7 @@ ShieldingTest,移动式与便携式设备的防护性能要求,属于,ShieldingT
 ShieldingTest,介入放射学设备的防护性能要求,属于,ShieldingTest,防护检测
 ShieldingTest,车载式 X 射线设备的防护性能要求,属于,ShieldingTest,防护检测
 HeadExam,颅脑 CT 检查,属于,HeadExam,头部与五官检查
+HeadExam,垂体 CT 检查,属于,HeadExam,头部与五官检查
 HeadExam,眼眶 CT 检查,属于,HeadExam,头部与五官检查
 HeadExam,视神经管 CT 检查,属于,HeadExam,头部与五官检查
 HeadExam,耳部 CT 检查,属于,HeadExam,头部与五官检查
@@ -1126,11 +1190,14 @@ HeadExam,鼻骨 CT 检查,属于,HeadExam,头部与五官检查
 NeckExam,咽喉 CT 检查,属于,NeckExam,颈部与咽喉检查
 NeckExam,颈部 CT 检查,属于,NeckExam,颈部与咽喉检查
 ChestExam,肺部 CT 检查,属于,ChestExam,胸部与肺部检查
+ChestExam,食管 CT 检查,属于,ChestExam,胸部与肺部检查
+ChestExam,肋骨 CT 检查,属于,ChestExam,胸部与肺部检查
 ChestExam,胸部低剂量 CT 检查,属于,ChestExam,胸部与肺部检查
 ChestExam,低剂量 CT 肺癌筛查,属于,ChestExam,胸部与肺部检查
 AbdoExam,肝胆脾 CT 检查,属于,AbdoExam,腹部与盆腔检查
 AbdoExam,胰腺 CT 检查,属于,AbdoExam,腹部与盆腔检查
 AbdoExam,肾上腺 CT 检查,属于,AbdoExam,腹部与盆腔检查
+AbdoExam,腹膜后间隙 CT 检查,属于,AbdoExam,腹部与盆腔检查
 AbdoExam,胆管 CT 检查,属于,AbdoExam,腹部与盆腔检查
 AbdoExam,肾脏 CT 检查,属于,AbdoExam,腹部与盆腔检查
 AbdoExam,盆腔 CT 检查,属于,AbdoExam,腹部与盆腔检查
@@ -1220,6 +1287,7 @@ ScanParameter,扫描参数,出处,Reference,Radiation Protection and Safety in M
 ScanParameter,扫描参数,出处,Reference,WS/T 908—2026《放射诊断实践中放射防护与辐射剂量管理标准》
 ScanParameter,扫描参数,出处,Reference,Joint Position Statement and Call for Action for Strengthening Radiation Protection of Patients Undergoing Recurrent Radiological Imaging Procedures
 ScanParameter,扫描参数,出处,Reference,Patient Safety in Medical Imaging: a joint paper of the European Society of Radiology (ESR) and the European Federation of Radiographer Societies (EFRS)
+ShieldingMeasure,辐射防护措施,出处,Reference,放射物理与辐射防护（第1版）
 ShieldingMeasure,辐射防护措施,出处,Reference,WS/T 908—2026《放射诊断实践中放射防护与辐射剂量管理标准》
 ShieldingMeasure,辐射防护措施,出处,Reference,WS/T 851—2025《X射线计算机体层成像儿童诊断参考水平标准》
 ShieldingMeasure,辐射防护措施,出处,Reference,胸部CT检查接触屏蔽防护用品规范使用专家共识
@@ -1376,13 +1444,16 @@ ShieldingTest,防护检测,出处,Reference,Performance Evaluation of Computed T
 ShieldingTest,防护检测,出处,Reference,Applying Radiation Safety Standards in Diagnostic Radiology and Interventional Procedures Using X Rays
 ShieldingTest,防护检测,出处,Reference,Medical electrical equipment - Part 2-44: Particular requirements for the basic safety and essential performance of X-ray equipment for computed tomography
 ShieldingTest,防护检测,出处,Reference,Container CT scanner: a solution for modular emergency radiology department during the COVID-19 pandemic
+HeadExam,头部与五官检查,出处,Reference,中华医学影像技术学·CT成像技术卷（第1版）
 HeadExam,头部与五官检查,出处,Reference,CT检查技术专家共识
 HeadExam,头部与五官检查,出处,Reference,WS/T 391—2024《CT 检查操作规程》
 HeadExam,头部与五官检查,出处,Reference,ACR-ASNR-SPR Practice Parameter for the Performance of Computed Tomography (CT) of the Extracranial Head and Neck. Revised 2026 (Resolution 2d)
 HeadExam,头部与五官检查,出处,Reference,CT辐射剂量诊断参考水平专家共识
+NeckExam,颈部与咽喉检查,出处,Reference,中华医学影像技术学·CT成像技术卷（第1版）
 NeckExam,颈部与咽喉检查,出处,Reference,WS/T 391—2024《CT 检查操作规程》
 NeckExam,颈部与咽喉检查,出处,Reference,头颈部CT检查和辐射剂量管理专家共识
 NeckExam,颈部与咽喉检查,出处,Reference,ACR-ASNR-SPR Practice Parameter for the Performance of Computed Tomography (CT) of the Extracranial Head and Neck. Revised 2026 (Resolution 2d)
+ChestExam,胸部与肺部检查,出处,Reference,中华医学影像技术学·CT成像技术卷（第1版）
 ChestExam,胸部与肺部检查,出处,Reference,CT检查技术专家共识
 ChestExam,胸部与肺部检查,出处,Reference,WS/T 391—2024《CT 检查操作规程》
 ChestExam,胸部与肺部检查,出处,Reference,低剂量螺旋CT肺癌筛查专家共识
@@ -1391,8 +1462,10 @@ ChestExam,胸部与肺部检查,出处,Reference,WS/T 874—2025《乡镇卫生�
 ChestExam,胸部与肺部检查,出处,Reference,低剂量螺旋CT应用于高危人群早期肺癌筛查的荟萃分析
 ChestExam,胸部与肺部检查,出处,Reference,中国肺癌低剂量CT筛查指南（2025年版）
 ChestExam,胸部与肺部检查,出处,Reference,肺癌筛查低剂量CT检查技术规范——专家共识
+AbdoExam,腹部与盆腔检查,出处,Reference,中华医学影像技术学·CT成像技术卷（第1版）
 AbdoExam,腹部与盆腔检查,出处,Reference,ACR-SABI-SAR-SPR Practice Parameter for the Performance of Computed Tomography (CT) of the Abdomen and Computed Tomography (CT) of the Pelvis. Revised 2026 (Resolution 2d)
 AbdoExam,腹部与盆腔检查,出处,Reference,WS/T 391—2024《CT 检查操作规程》
+LimbExam,骨与关节检查,出处,Reference,中华医学影像技术学·CT成像技术卷（第1版）
 LimbExam,骨与关节检查,出处,Reference,WS/T 391—2024《CT 检查操作规程》
 LimbExam,骨与关节检查,出处,Reference,Ultra-low-dose CT in extremity fracture detection: A systematic review and meta-analysis
 PedsExam,儿童 CT,出处,Reference,Radiation Protection No. 185: European Guidelines on Diagnostic Reference Levels for Paediatric Imaging
@@ -1420,6 +1493,7 @@ DoseIndex,剂量指标,出处,Reference,A systematic review of radiation dose to
 DoseIndex,剂量指标,出处,Reference,Deep-learning CT reconstruction in clinical scans of the abdomen: a systematic review and meta-analysis
 DoseIndex,剂量指标,出处,Reference,心血管CT成像辐射剂量优化中国专家共识
 DoseIndex,剂量指标,出处,Reference,Radiation dose and objective image quality of photon-counting detector computed tomography in pediatric imaging: a systematic review and meta-analysis
+DoseIndex,剂量指标,出处,Reference,放射物理与辐射防护（第1版）
 DoseIndex,剂量指标,出处,Reference,WS/T 851—2025《X射线计算机体层成像儿童诊断参考水平标准》
 DoseIndex,剂量指标,出处,Reference,GB 18871—2002《电离辐射防护与辐射源安全基本标准》
 DoseIndex,剂量指标,出处,Reference,CT辐射剂量诊断参考水平专家共识

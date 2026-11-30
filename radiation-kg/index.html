@@ -657,6 +657,11 @@
   .pt .src.client{color:#5c5c5c;background:rgba(0,0,0,0.08);padding:2px 8px;border-radius:9px;cursor:default;}
   /* 要点一级目录（客户 2026-11-26）：先只列标题，点进去看具体做法与文献原文 */
   .pt-dir{display:flex;flex-direction:column;gap:8px;}
+  /* 要点子目录（客户 2026-11-28 按书的目录提「子目录」）：按 cat 分组 */
+  .pt-cat{display:flex;flex-direction:column;gap:6px;}
+  .pt-cat-title{display:flex;align-items:baseline;gap:8px;padding:2px 2px 0;
+                font-size:14px;font-weight:700;color:var(--text-dim);}
+  .pt-cat-title .n{font-size:12.5px;font-weight:400;}
   .pt-row{
     display:flex;align-items:center;gap:10px;width:100%;text-align:left;
     background:var(--panel-2);border:1px solid var(--line);border-radius:11px;
@@ -807,7 +812,7 @@
       <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="#6e6e6e" stroke-width="2">
         <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
       </svg>
-      <input id="search" type="text" placeholder="检索：名称 / 别名 / 类型 / 文献类型…" autocomplete="off">
+      <input id="search" type="text" placeholder="检索：名称 / 别名 / 要点 / 文献类型…" autocomplete="off">
       <button id="clearSearch" title="清空">×</button>
       <div id="suggest"></div>
     </div>
@@ -925,9 +930,11 @@
     return t;
   }
 
-  /* 节点可被检索命中的全部文本（**逐条**给出，不合并）：名称 · 别名 · 标签 · 简介 · 类型名 · 属性
+  /* 节点可被检索命中的全部文本（**逐条**给出，不合并）：名称 · 别名 · 标签 · 简介 · 类型名 · 属性 · 要点
      逐条双向子串 = 与「客户检索词覆盖」判据同一把尺子（合并后再比会漏掉
-     「检索词是节点文本的上一级」这种情况，例如检索词整句包含节点名）。 */
+     「检索词是节点文本的上一级」这种情况，例如检索词整句包含节点名）。
+     要点也进索引：客户搜的是具体适应证/部位词（如「脑外伤」），命中的应该是
+     承载这条要点的父节点，而不是另造一个只有名字的空节点。 */
   function nodeText(graph, node, types) {
     var t = types || typeTable(graph);
     var ti = t[node.type];
@@ -938,6 +945,10 @@
     if (ti) parts.push(ti.label);
     (node.attrs || []).forEach(function (a) {
       if (a) parts.push(a.k || ""); parts.push(a.v || "");
+    });
+    (node.details || []).forEach(function (d) {
+      if (!d) return;
+      parts.push(d.cat || ""); parts.push(d.k || ""); parts.push(d.v || "");
     });
     var out = [];
     for (var i = 0; i < parts.length; i++) {
@@ -1007,7 +1018,7 @@
   }
 
   /* 检索：两条命中通道
-     ① 节点文本通道（名称 / 别名 / 标签 / 简介 / 类型名 / 属性）—— 双向子串
+     ① 节点文本通道（名称 / 别名 / 标签 / 简介 / 类型名 / 属性 / 要点 cat·k·v）—— 双向子串
      ② 文献类型通道（evidence.type）—— 命中「引用了该类型文献」的节点
      文献类型词走通道 ② 时**不**混入通道 ① 的命中（文献类型词不是节点名检索词）。 */
   function search(graph, query) {
@@ -2879,7 +2890,35 @@
     paintGraph();
   }
 
-  /* ============ 检索（三通道） ============ */
+  /* ============ 检索（节点文本 + 文献类型） ============ */
+  /* 检索结果排序：名称 / 别名 / 标签的精确命中优先，其次看命中位置，最后看度数。
+     客户 2026-11-28 要「搜子目录里的词 → 出现总目录」：别名「颅脑CT扫描规范」
+     必须把「颅脑 CT 检查」排在第一，而不是被高度数的模块根节点挤下去。 */
+  function matchRank(n, qn) {
+    var best = 9999;
+    function probe(s) {
+      s = C.norm(s || "");
+      if (!s) return;
+      if (s === qn) { best = 0; return; }
+      var at = s.indexOf(qn);
+      if (at >= 0) {                       /* 节点文本包含整个查询 = 强命中 */
+        if (at + 1 < best) best = at + 1;
+        return;
+      }
+      /* 反向：节点文本只是查询的一小段（如标签「CT」被「CT成像技术卷」包含）
+         ⇒ 弱命中，排到强命中之后，避免高度数节点把书名挤下去。 */
+      at = qn.indexOf(s);
+      if (at >= 0) {
+        var weak = 1000 + Math.max(0, 20 - s.length) * 10 + at;
+        if (weak < best) best = weak;
+      }
+    }
+    probe(n.name);
+    (n.aliases || []).forEach(probe);
+    (n.tags || []).forEach(probe);
+    return best;
+  }
+
   function doSearch(q) {
     var box = document.getElementById("suggest");
     state.query = (q || "").trim();
@@ -2901,8 +2940,8 @@
 
     var qn = C.norm(state.query);
     hits.sort(function (a, b) {
-      var an = C.norm(a.name).indexOf(qn), bn = C.norm(b.name).indexOf(qn);
-      if (an !== bn) return (an < 0 ? 999 : an) - (bn < 0 ? 999 : bn);
+      var ar = matchRank(a, qn), br = matchRank(b, qn);
+      if (ar !== br) return ar - br;
       return (degree[b.id] || 0) - (degree[a.id] || 0);
     });
 
@@ -2910,7 +2949,7 @@
     if (res.channel === "evidenceType") {
       note = '按<b>文献类型</b>「' + esc(res.evidenceType) + '」命中 ' + hits.length + ' 个节点';
     } else {
-      note = '按<b>名称 / 别名</b>命中 ' + hits.length + ' 个节点';
+      note = '按<b>名称 / 别名 / 简介 / 要点</b>命中 ' + hits.length + ' 个节点';
     }
     /* 列表视图：结果直接铺在列表里（下拉建议在手机上会盖住内容） */
     renderListResults(hits);
@@ -3091,16 +3130,32 @@
     var body = document.getElementById("panel-body");
     var html = "";
 
-    /* --- 要点：先做成一级目录（客户 2026-11-26「检索出来的要点做成一级目录，
-       详细信息点进去查看」）—— 只列每条标题，点进去再看具体做法与文献原文。 */
+    /* --- 要点：先按 cat 做子目录，再列每条标题（客户 2026-11-26「检索出来的要点
+       做成一级目录，详细信息点进去查看」；2026-11-28 按书的目录补「子目录」）——
+       搜到子目录里的词（如「脑外伤」）→ 回到父节点 → 父节点里能看到该子目录。 */
     if (n.details && n.details.length) {
+      var ptGroups = [], ptGroupIdx = {};
+      n.details.forEach(function (d, i) {
+        var cat = String((d && d.cat) || "").trim() || "其他要点";
+        if (!(cat in ptGroupIdx)) {
+          ptGroupIdx[cat] = ptGroups.length;
+          ptGroups.push({ cat: cat, items: [] });
+        }
+        ptGroups[ptGroupIdx[cat]].items.push({ d: d, i: i });
+      });
       html += '<div class="sec"><h3 class="sec-title">要点<span class="n">' + n.details.length + ' 条</span></h3>' +
-        '<div class="sec-hint">点每一条查看具体做法与文献原文</div>' +
+        '<div class="sec-hint">按子目录分组 · 点每一条查看具体做法与文献原文</div>' +
         '<div class="pt-dir">' +
-        n.details.map(function (d, i) {
-          return '<button type="button" class="pt-row" data-pt="' + i + '">' +
-            '<span class="pt-row-k">' + esc(pointTitle(d, i)) + '</span>' +
-            '<span class="pt-row-arrow">›</span></button>';
+        ptGroups.map(function (g) {
+          return '<div class="pt-cat">' +
+            '<div class="pt-cat-title">' + esc(g.cat) +
+            '<span class="n">' + g.items.length + ' 条</span></div>' +
+            '<div class="pt-dir">' +
+            g.items.map(function (it) {
+              return '<button type="button" class="pt-row" data-pt="' + it.i + '">' +
+                '<span class="pt-row-k">' + esc(pointTitle(it.d, it.i)) + '</span>' +
+                '<span class="pt-row-arrow">›</span></button>';
+            }).join("") + '</div></div>';
         }).join("") + '</div></div>';
     }
 
